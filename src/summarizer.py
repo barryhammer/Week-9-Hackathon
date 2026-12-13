@@ -10,7 +10,7 @@ def load_model(model_name=MODEL_NAME):
     return tokenizer, model
 
 
-def summarize(text, tokenizer, model, max_length=120, min_length=30 ,num_beams=4):
+def summarize(text, tokenizer, model, max_length=120, min_length=30 ,num_beams=4 ,no_repeat_ngram_size=3):
     """Generate a short summary of the given text."""
     full_text = f"summarize: {text}"
     inputs = tokenizer(full_text, return_tensors="pt", max_length=512, truncation=True)
@@ -18,8 +18,9 @@ def summarize(text, tokenizer, model, max_length=120, min_length=30 ,num_beams=4
         **inputs, 
         max_length=max_length, 
         min_length=min_length, 
-        num_beams=num_beams
-        )
+        num_beams=num_beams,
+        no_repeat_ngram_size=no_repeat_ngram_size
+    )
     summary = tokenizer.decode(outputs[0], skip_special_tokens=True)
 
     return summary

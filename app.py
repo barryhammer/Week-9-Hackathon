@@ -30,18 +30,29 @@ if uploaded_file is not None:
     
 
 # ---------- 2. Question ----------
-# TODO 6 : n'afficher la suite QUE si des chunks existent dans st.session_state
-#          indice : if "chunks" in st.session_state:
 
-    # TODO 7 : un champ de question (st.text_input) et un bouton (st.button)
+    if "chunks" in st.session_state:
 
-    # TODO 8 : si le bouton est cliqué et que la question n'est pas vide :
-    #          - appeler mock_search(question, chunks)
-    #          - afficher chaque résultat dans un st.expander
-    #            (titre : source + score, contenu : le texte du chunk)
+        question = st.text_input("Ask a question about your document")
+        search_clicked = st.button("Search")
 
-    # TODO 9 : résumer les passages trouvés
-    #          - récupérer tokenizer, model avec get_summarizer()
-    #          - concaténer le texte des résultats (" ".join(...))
-    #          - appeler summarize() à l'intérieur d'un "with st.spinner(...):"
-    #          - afficher le résumé (st.subheader + st.write)
+        if search_clicked and question:
+            chunks = st.session_state["chunks"]
+            results = mock_search(question, chunks)
+
+
+            st.subheader("Relevant passages")    
+            for result in results:
+                with st.expander(f"{result['source']} - chunk {result['chunk_id']}(score: {result['score']:.2f})"):
+                    st.write(result["text"])
+              
+        
+            tokenizer, model = get_summarizer()
+            concatenated_text = " ".join(result["text"] for result in results)
+            with st.spinner("Generating summary..."):
+                summary = summarize(concatenated_text, tokenizer, model)
+        
+            st.subheader("Summary of the results:")
+            st.write(summary)
+    else:
+        st.info("Upload a document to start asking questions.")       

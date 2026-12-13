@@ -1,6 +1,7 @@
 venv/
 .venv/
 .venv313/
+.venv314/
 __pycache__/
 .env
 data/uploads/

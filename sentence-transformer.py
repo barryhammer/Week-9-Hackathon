@@ -49,6 +49,32 @@ for i in range(min(5, len(chunks))):
 # Ask the user a question about the document.
 query = input("\nEnter a question about the handbook: ")
 
+# What are the working hours?
+'''
+Output:
+Most relevant results:
+
+Similarity score: 0.6547
+Chunk number: 27
+Text: The standard working week is 37.5 hours, usually spread over five days. We do
+
+Similarity score: 0.6243
+Chunk number: 26
+Text: 2. WORKING HOURS AND REMOTE WORK
+
+Similarity score: 0.6243
+Chunk number: 6
+Text: 2. Working Hours and Remote Work
+
+Similarity score: 0.5575
+Chunk number: 29
+Text: available during our core hours, from 10:00 to 15:00 local time, Monday to
+
+Similarity score: 0.5231
+Chunk number: 116
+Text: We take workload seriously. If you regularly work more than 40 hours per week,
+'''
+
 # Convert the user's question into an embedding.
 query_embedding = model.encode(query)
 

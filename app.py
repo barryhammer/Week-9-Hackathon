@@ -52,7 +52,7 @@ if "chunks" in st.session_state:
             concatenated_text = " ".join(result["text"] for result in results)
             with st.spinner("Generating summary..."):
                 start = time.perf_counter()
-                summary = summarize(concatenated_text, tokenizer, model)
+                summary =  summarize(concatenated_text, tokenizer, model, num_beams=1)
                 duration = time.perf_counter() - start
             
             st.subheader("Summary :")

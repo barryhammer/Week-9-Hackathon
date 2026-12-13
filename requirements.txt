@@ -1,5 +1,7 @@
-# Before running the main.py file, please update the program by installing the necessary modules/libraries:
+# Required packages for the Week 9 Hackathon
 
-pip install streamlit
-pip install python-docx
-pip install -U sentence-transformers
+streamlit
+python-docx
+sentence-transformers
+torch
+transformers

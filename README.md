@@ -11,24 +11,23 @@ Upload → Text Extraction → Embedding → Vector Store → Query Interface �
 ![Completed](https://img.shields.io/badge/Status-Completed-green)
 
 ## Implement Document Ingestion & Text Extraction
-* Get sample document - Completed by Yehoudit
-![Completed](https://img.shields.io/badge/Status-Completed-green)>**Completed by Yehoudit** * First, set up file upload endpoints (e.g., in a simple Flask or Streamlit app).
-![Completed](https://img.shields.io/badge/Status-Completed-green)>**Completed by Barry** * Then, use a library like PyPDF2 or python-docx to extract raw text from each document.
+* Get sample document
+* First, set up file upload endpoints (e.g., in a simple Flask or Streamlit app).
+* Then, use a library like PyPDF2 or python-docx to extract raw text from each document.
+![Completed](https://img.shields.io/badge/Status-Completed-green)>**Completed** 
   
 ![Version 1](https://img.shields.io/badge/Version-1-red): Text to be retrieved from .txt file. Will update to .docx functionality when project is complete.
 
-![Completed](https://img.shields.io/badge/Status-Completed-green)
-
 ## Split & Preprocess Text
 * First, segment the extracted text into manageable chunks (e.g., 200–500 tokens per chunk). - Yehoudit
-![Completed](https://img.shields.io/badge/Status-Completed-green)>**Completed by Barry** * Then, clean and normalize each chunk (remove headers, footers, whitespace). - Barry
+* Then, clean and normalize each chunk (remove headers, footers, whitespace). - Barry
 
 ## Generate Embeddings
-* First, load a sentence-transformer model (e.g., all-MiniLM-L6-v2). - Barry
+![Completed](https://img.shields.io/badge/Status-Completed-green)>**Completed** 
+* First, load a sentence-transformer model (e.g., all-MiniLM-L6-v2).
 * Then, compute embeddings for each text chunk.
 
 ## Build & Populate the Vector Database
-
 * First, initialize FAISS or Pinecone index with CPU-friendly settings.
 * Then, insert your chunk embeddings and keep metadata (document ID, chunk index).
 

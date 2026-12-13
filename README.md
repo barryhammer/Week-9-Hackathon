@@ -14,6 +14,7 @@ Upload → Text Extraction → Embedding → Vector Store → Query Interface �
 * Get sample document
 * First, set up file upload endpoints (e.g., in a simple Flask or Streamlit app).
 * Then, use a library like PyPDF2 or python-docx to extract raw text from each document.
+
 ![Completed](https://img.shields.io/badge/Status-Completed-green)>**Completed** 
   
 ![Version 1](https://img.shields.io/badge/Version-1-red): Text to be retrieved from .txt file. Will update to .docx functionality when project is complete.

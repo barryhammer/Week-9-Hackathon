@@ -7,14 +7,14 @@
 Decision - start with plain text, then work up to PDF and Word if we have time.
 ### Outline a high level ingestion workflow
 Upload → Text Extraction → Embedding → Vector Store → Query Interface → Summarization → Output
-span style="color: green;">**Completed**</span>
+<span style="color: green;">**Completed**</span>
 
 ## Implement Document Ingestion & Text Extraction
 * Get sample document - Completed by Yehoudit
 * First, set up file upload endpoints (e.g., in a simple Flask or Streamlit app). - Completed by Yehoudit
 * Then, use a library like PyPDF2 or python-docx to extract raw text from each document. - Completed by Barry
 span style="color: red;">Version 1</span>: Text to be retrieved from .txt file. Will update to .docx functionality when project is complete.
-span style="color: green;">**Completed**</span>
+<span style="color: green;">**Completed**</span>
 
 ## Split & Preprocess Text
 * First, segment the extracted text into manageable chunks (e.g., 200–500 tokens per chunk). - Yehoudit

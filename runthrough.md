@@ -9,12 +9,13 @@ Upload → Text Extraction → Embedding → Vector Store → Query Interface �
 
 ## Implement Document Ingestion & Text Extraction
 * Get sample document - Completed by Yehoudit
-* First, set up file upload endpoints (e.g., in a simple Flask or Streamlit app). - Yehoudit
+* First, set up file upload endpoints (e.g., in a simple Flask or Streamlit app). - Completed by Yehoudit
 * Then, use a library like PyPDF2 or python-docx to extract raw text from each document. - Completed by Barry
+### Completed
 
 ## Split & Preprocess Text
-* First, segment the extracted text into manageable chunks (e.g., 200–500 tokens per chunk). - Barry
-* Then, clean and normalize each chunk (remove headers, footers, whitespace).
+* First, segment the extracted text into manageable chunks (e.g., 200–500 tokens per chunk). - Yehoudit
+* Then, clean and normalize each chunk (remove headers, footers, whitespace). - Barry
 
 ## Generate Embeddings
 * First, load a sentence-transformer model (e.g., all-MiniLM-L6-v2).

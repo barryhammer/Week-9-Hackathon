@@ -50,10 +50,6 @@ Parents and caregivers can request a flexible schedule, for example starting
 earlier and finishing before school pick-up time. Requests are discussed with
 the manager and reviewed every six months.
 
---- Page 1 of 4 ---
-
-BRIGHTLEAF ANALYTICS - EMPLOYEE HANDBOOK - INTERNAL USE ONLY
-
 3. PAID LEAVE AND HOLIDAYS
 
 Full-time employees receive 25 days of paid leave per year, in addition to the
@@ -93,10 +89,6 @@ For technical problems, open a ticket in the IT help desk or write in the
 issues, such as a lost or stolen laptop, call the IT emergency line
 immediately so that the device can be locked remotely.
 
---- Page 2 of 4 ---
-
-BRIGHTLEAF ANALYTICS - EMPLOYEE HANDBOOK - INTERNAL USE ONLY
-
 5. INFORMATION SECURITY
 
 Our customers trust us with their financial data, so security is everyone's
@@ -117,7 +109,6 @@ If you receive a suspicious email, do not click any links. Forward it to
 security@brightleaf.example and delete it. Any security incident, even a minor
 one, must be reported within 24 hours.
 
-
 6. EXPENSES AND REIMBURSEMENT
 
 Business expenses are reimbursed when they are necessary for work and approved
@@ -132,10 +123,6 @@ hours and second class for train journeys. Hotel costs are covered up to 150
 euros per night in most cities, and up to 220 euros per night in Paris,
 London, New York and Tel Aviv. The daily meal allowance during travel is 45
 euros.
-
---- Page 3 of 4 ---
-
-BRIGHTLEAF ANALYTICS - EMPLOYEE HANDBOOK - INTERNAL USE ONLY
 
 7. TRAINING AND CAREER DEVELOPMENT
 
@@ -158,7 +145,6 @@ Interns receive the same onboarding as permanent employees, a dedicated mentor,
 and a final presentation at the end of their internship where they show what
 they built to the whole company.
 
-
 8. HEALTH AND WELLBEING
 
 Brightleaf provides private health insurance for all employees, with the
@@ -176,6 +162,4 @@ asked to schedule non-urgent emails for the next working day.
 Employees can also access a confidential support line, available 24 hours a
 day, for personal or professional difficulties.
 
---- Page 4 of 4 ---
-
-END OF DOCUMENT
+BRIGHTLEAF ANALYTICS - EMPLOYEE HANDBOOK - INTERNAL USE ONLY

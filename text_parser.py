@@ -36,3 +36,11 @@ for section in raw_sections[1:]:
 for item in ml_dataset:
     print(f"--- {item['section_title']} ---")
     print(item['content'][:120] + "...\n")
+
+def parse_text(file_path):
+    with open(file_path, "r", encoding="utf-8") as file:
+        raw_text = file.read()
+
+    # Add your existing text parsing logic here
+
+    return raw_text

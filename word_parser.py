@@ -16,4 +16,18 @@ for para in doc.paragraphs:
     extracted_lines.append(text)
 
 full_text = "\n".join(extracted_lines)
-print(full_text)
+# print(full_text)
+
+from docx import Document
+
+def parse_word(file_path):
+    document = Document(file_path)
+
+    # Extract text from each paragraph
+    raw_text = "\n".join(
+        paragraph.text for paragraph in document.paragraphs
+    )
+
+    # Add your Word parsing logic here
+
+    return raw_text

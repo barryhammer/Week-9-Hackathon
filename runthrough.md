@@ -1,0 +1,61 @@
+# Hackathon Number 2 with Yehoudit Bellahsen
+
+## Step 1
+### Define Scope & Document Types
+Decision - start with plain text, then work up to PDF and Word if we have time.
+### Outline a high level ingestion workflow
+Upload → Text Extraction → Embedding → Vector Store → Query Interface → Summarization → Output
+### Completed 
+
+## Implement Document Ingestion & Text Extraction
+
+    First, set up file upload endpoints (e.g., in a simple Flask or Streamlit app). - Yehoudit
+    Then, use a library like PyPDF2 or python-docx to extract raw text from each document. - Barry
+
+
+## Split & Preprocess Text
+
+    First, segment the extracted text into manageable chunks (e.g., 200–500 tokens per chunk).
+    Then, clean and normalize each chunk (remove headers, footers, whitespace).
+
+
+## Generate Embeddings
+
+    First, load a sentence-transformer model (e.g., all-MiniLM-L6-v2).
+    Then, compute embeddings for each text chunk.
+
+
+## Build & Populate the Vector Database
+
+    First, initialize FAISS or Pinecone index with CPU-friendly settings.
+    Then, insert your chunk embeddings and keep metadata (document ID, chunk index).
+
+
+## Create the Search Interface
+
+    First, build a query input form in your app.
+    Then, on query submission: embed the query, search the vector store for top‑k chunks, and return the most relevant ones.
+
+
+## Summarize Retrieved Content
+
+    First, load a summarization model (e.g., BART-base or t5-small).
+    Then, pass the concatenated top‑k chunks into the summarizer to produce a concise summary.
+
+
+## valuate Search & Summarization
+
+    First, assemble a test set of queries with ground‑truth relevant passages and summaries.
+    Then, compute:
+        Search: precision@k, recall@k
+        Summarization: BLEU, ROUGE, perplexity
+
+
+## Optimize for CPU & Scale
+
+    First, ensure batch embedding and summarization with small batch sizes (2–4).
+    Then, disable large FAISS features (e.g., IVF) and subsample documents if needed.
+
+
+    First, assemble a test set of queries with ground‑truth relevant passages and summaries.
+    Then, compute: 

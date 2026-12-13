@@ -49,8 +49,10 @@ for i in range(min(5, len(chunks))):
 # Ask the user a question about the document.
 query = input("\nEnter a question about the handbook: ")
 
-# What are the working hours?
 '''
+Input:
+What are the working hours?
+
 Output:
 Most relevant results:
 

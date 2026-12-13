@@ -14,7 +14,8 @@ Upload → Text Extraction → Embedding → Vector Store → Query Interface �
 * Get sample document - Completed by Yehoudit
 * First, set up file upload endpoints (e.g., in a simple Flask or Streamlit app). - Completed by Yehoudit
 * Then, use a library like PyPDF2 or python-docx to extract raw text from each document. - Completed by Barry
-span style="color: red;">Version 1</span>: Text to be retrieved from .txt file. Will update to .docx functionality when project is complete.
+  
+<span style="color: red;">Version 1</span>: Text to be retrieved from .txt file. Will update to .docx functionality when project is complete.
 
 <span style="color: green;">**Completed**</span>
 

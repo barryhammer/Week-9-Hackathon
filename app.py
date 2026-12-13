@@ -1,5 +1,4 @@
-from pathlib import Path
-
+import time
 import streamlit as st
 
 from src.upload import save_uploaded_file
@@ -31,16 +30,17 @@ if uploaded_file is not None:
 
 # ---------- 2. Question ----------
 
-    if "chunks" in st.session_state:
+if "chunks" in st.session_state:
 
-        question = st.text_input("Ask a question about your document")
-        search_clicked = st.button("Search")
+    question = st.text_input("Ask a question about your document")
+    search_clicked = st.button("Search")
 
-        if search_clicked and question:
+    if search_clicked :
+        if question.strip() == "":
+            st.warning("Please enter a valid question.")
+        else:    
             chunks = st.session_state["chunks"]
             results = mock_search(question, chunks)
-
-
             st.subheader("Relevant passages")    
             for result in results:
                 with st.expander(f"{result['source']} - chunk {result['chunk_id']}(score: {result['score']:.2f})"):
@@ -48,11 +48,17 @@ if uploaded_file is not None:
               
         
             tokenizer, model = get_summarizer()
+
             concatenated_text = " ".join(result["text"] for result in results)
             with st.spinner("Generating summary..."):
+                start = time.perf_counter()
                 summary = summarize(concatenated_text, tokenizer, model)
-        
-            st.subheader("Summary of the results:")
+                duration = time.perf_counter() - start
+            
+            st.subheader("Summary :")
             st.write(summary)
-    else:
-        st.info("Upload a document to start asking questions.")       
+            st.caption(f"Summary generated in {duration:.1f} seconds")
+else:
+    st.info("Upload a document to start asking questions.")       
+
+

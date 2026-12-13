@@ -1,5 +1,7 @@
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 
+import re
+
 MODEL_NAME = "t5-small"
 
 
@@ -22,8 +24,15 @@ def summarize(text, tokenizer, model, max_length=120, min_length=30 ,num_beams=4
         no_repeat_ngram_size=no_repeat_ngram_size
     )
     summary = tokenizer.decode(outputs[0], skip_special_tokens=True)
+    return capitalize_sentences(summary)
 
-    return summary
+
+
+def capitalize_sentences(text):
+    """Capitalize the first letter of each sentence."""
+    sentences = re.split(r'(?<=[.!?]) +', text)
+    capitalized_sentences = [s[:1].upper() + s[1:] for s in sentences]
+    return ' '.join(capitalized_sentences)
 
 
 if __name__ == "__main__":

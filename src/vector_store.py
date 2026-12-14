@@ -192,70 +192,126 @@ def split_sentences(text):
     ]
 
 
-# NEW: Keep paragraphs separate rather than merging unrelated sections.
+# Previous implementation retained below for reference.
+# # NEW: Keep paragraphs separate rather than merging unrelated sections.
+# def prepare_answer_chunks(text, source):
+#     """Create paragraph-sized and sentence-sized records for FAISS."""
+#     # Remove repeated headers and page markers before flattening whitespace.
+#     text = remove_repeated_lines(remove_page_markers(text))
+#     paragraphs = []
+#     sentences = []
+#     seen_sentences = set()
+# 
+#     for raw_paragraph in re.split(r'\n[ \t]*\n', text):
+#         lines = [line.strip() for line in raw_paragraph.splitlines() if line.strip()]
+# 
+#         # Ignore the table of contents, standalone headings and version lines.
+#         if not lines or lines[0].lower().startswith("table of contents"):
+#             continue
+#         lines = [
+#             line for line in lines
+#             if not re.fullmatch(r'\d+\.\s+[A-Z][A-Z\s&/\-]+', line)
+#             and not line.lower().startswith("version ")
+#             and line != "END OF DOCUMENT"
+#             and not line.isupper()
+#         ]
+#         paragraph = clean_text(" ".join(lines))
+# 
+#         # Ignore fragments that contain no complete sentence.
+#         if not paragraph or not re.search(r'[.!?]', paragraph):
+#             continue
+# 
+#         # Reuse the existing chunking module for unusually long paragraphs.
+#         # Normal handbook paragraphs remain intact.
+#         # Keep sentence boundaries for ordinary paragraphs; for long ones,
+#         # group complete sentences without splitting words or sentences.
+#         source_sentences = split_sentences(paragraph)
+#         groups = []
+#         current = []
+#         for sentence in source_sentences:
+#             if current and len(" ".join(current + [sentence]).split()) > 150:
+#                 groups.append(" ".join(current))
+#                 current = []
+#             current.append(sentence)
+#         if current:
+#             groups.append(" ".join(current))
+# 
+#         for group in groups:
+#             # Obtain the same metadata structure as the existing chunker.
+#             record = chunk_text(
+#                 group, source=source,
+#                 chunk_size=max(150, len(group.split())), overlap=30
+#             )[0]
+#             record["chunk_id"] = len(paragraphs)
+#             paragraphs.append(record)
+# 
+#         # Build a separate index of unique, complete source sentences.
+#         for sentence in source_sentences:
+#             if sentence in seen_sentences:
+#                 continue
+#             seen_sentences.add(sentence)
+#             sentences.append({
+#                 "doc_id": Path(source).stem,
+#                 "chunk_id": len(sentences),
+#                 "source": source,
+#                 "text": sentence
+#             })
+# 
+#     return paragraphs, sentences
+
+# Keep section headings as metadata instead of discarding their meaning.
 def prepare_answer_chunks(text, source):
-    """Create paragraph-sized and sentence-sized records for FAISS."""
-    # Remove repeated headers and page markers before flattening whitespace.
-    text = remove_repeated_lines(remove_page_markers(text))
-    paragraphs = []
-    sentences = []
-    seen_sentences = set()
+    """Build paragraph and sentence records, preserving their section context."""
+    paragraphs, sentences = [], []
+    section = ""
+    pending = []
+    in_contents = False
 
-    for raw_paragraph in re.split(r'\n[ \t]*\n', text):
-        lines = [line.strip() for line in raw_paragraph.splitlines() if line.strip()]
+    def flush_paragraph():
+        if not pending:
+            return
+        paragraph = clean_text(" ".join(pending))
+        pending.clear()
+        if not paragraph:
+            return
+        record = {
+            "doc_id": Path(source).stem,
+            "chunk_id": len(paragraphs),
+            "source": source,
+            "section": section,
+            "text": paragraph,
+        }
+        paragraphs.append(record)
+        for sentence in split_sentences(paragraph):
+            sentences.append({**record, "chunk_id": len(sentences),
+                              "paragraph_id": record["chunk_id"], "text": sentence})
 
-        # Ignore the table of contents, standalone headings and version lines.
-        if not lines or lines[0].lower().startswith("table of contents"):
+    # Process the original lines so headings and paragraph breaks survive.
+    for raw_line in remove_repeated_lines(text).splitlines():
+        line = raw_line.strip()
+        if not line:
+            flush_paragraph()
             continue
-        lines = [
-            line for line in lines
-            if not re.fullmatch(r'\d+\.\s+[A-Z][A-Z\s&/\-]+', line)
-            and not line.lower().startswith("version ")
-            and line != "END OF DOCUMENT"
-            and not line.isupper()
-        ]
-        paragraph = clean_text(" ".join(lines))
-
-        # Ignore fragments that contain no complete sentence.
-        if not paragraph or not re.search(r'[.!?]', paragraph):
+        if line.lower().startswith("table of contents"):
+            flush_paragraph()
+            in_contents = True
             continue
-
-        # Reuse the existing chunking module for unusually long paragraphs.
-        # Normal handbook paragraphs remain intact.
-        # Keep sentence boundaries for ordinary paragraphs; for long ones,
-        # group complete sentences without splitting words or sentences.
-        source_sentences = split_sentences(paragraph)
-        groups = []
-        current = []
-        for sentence in source_sentences:
-            if current and len(" ".join(current + [sentence]).split()) > 150:
-                groups.append(" ".join(current))
-                current = []
-            current.append(sentence)
-        if current:
-            groups.append(" ".join(current))
-
-        for group in groups:
-            # Obtain the same metadata structure as the existing chunker.
-            record = chunk_text(
-                group, source=source,
-                chunk_size=max(150, len(group.split())), overlap=30
-            )[0]
-            record["chunk_id"] = len(paragraphs)
-            paragraphs.append(record)
-
-        # Build a separate index of unique, complete source sentences.
-        for sentence in source_sentences:
-            if sentence in seen_sentences:
-                continue
-            seen_sentences.add(sentence)
-            sentences.append({
-                "doc_id": Path(source).stem,
-                "chunk_id": len(sentences),
-                "source": source,
-                "text": sentence
-            })
-
+        # Actual numbered headings are uppercase; TOC entries are title case.
+        heading = re.fullmatch(r"(\d+)\.\s+(.+)", line)
+        if heading and heading.group(2).isupper():
+            flush_paragraph()
+            section = heading.group(2)
+            in_contents = False
+            continue
+        if in_contents:
+            continue
+        if (line.isupper() or line.lower().startswith("version ")
+                or re.fullmatch(r"[-=_*]{3,}", line)
+                or re.fullmatch(r"-*\s*Page \d+(?: of \d+)?\s*-*", line, re.I)):
+            flush_paragraph()
+            continue
+        pending.append(line)
+    flush_paragraph()
     return paragraphs, sentences
 
 
@@ -273,39 +329,79 @@ def answer_question(query, paragraph_index, paragraphs,
                     threshold=0.3, debug=False):
     """Retrieve one concise, source-grounded answer without generating facts."""
 
+    # Earlier answer-selection implementation retained for reference.
+    # overview = is_overview_query(query)
+    # 
+    # # A generic company/business overview is easier to match when its
+    # # subject is explicit. This changes the search query, not the answer.
+    # search_query = query
+    # if overview and re.fullmatch(
+    # r"(tell me about|describe)\s+(the|this|our)\s+(company|business|organization|organisation)[.!?]*",
+    # query.strip(), flags=re.IGNORECASE
+    # ):
+    # search_query = "Company business overview: organization history, products and services, employees and offices."
+    # 
+    # # Convert the question into an embedding.
+    # query_embedding = embed_query(search_query)
+    # 
+    # # Search the FAISS index.
+    # # Set debug=True whenever debugging is required.
+    # if overview:
+    # results = search_index(
+    # paragraph_index, query_embedding, paragraphs,
+    # k=1, threshold=threshold, debug=debug
+    # )
+    # else:
+    # results = search_index(
+    # sentence_index, query_embedding, sentences,
+    # k=1, threshold=threshold, debug=debug
+    # )
+    # 
+    # if not results:
+    # return None
+    # 
+    # # Print at most three sentences for an overview, or one for details.
+    # # No raw chunks, metadata or similarity scores are shown to the user.
+    # return " ".join(split_sentences(results[0]["text"])[:3 if overview else 1])
+
+    # Normalize the question without modifying the source document.
+    normalized = re.sub(r"[^\w\s]", " ", query.casefold())
+    normalized = " ".join(normalized.split())
     overview = is_overview_query(query)
 
-    # A generic company/business overview is easier to match when its
-    # subject is explicit. This changes the search query, not the answer.
-    search_query = query
-    if overview and re.fullmatch(
-        r"(tell me about|describe)\s+(the|this|our)\s+(company|business|organization|organisation)[.!?]*",
-        query.strip(), flags=re.IGNORECASE
-    ):
-        search_query = "Company business overview: organization history, products and services, employees and offices."
+    # Recognize broad requests for the organization itself, not requests
+    # about particular policies. Select the introductory section's first
+    # paragraph. The answer is still read from the handbook, never hardcoded.
+    company_overview = re.fullmatch(
+        r"(?:tell me about|describe|give me (?:an? )?(?:overview|summary) of|"
+        r"what can you tell me about|what is)\s+(?:(?:the|this|our)\s+)?"
+        r"(?:company|business|organization|organisation)", normalized
+    )
+    working_hours = re.fullmatch(
+        r"(?:what (?:are|is) (?:the |our )?|tell me about (?:the |our )?|"
+        r"describe (?:the |our )?)?(?:standard )?(?:working hours|work hours|"
+        r"core hours|working week|work schedule)", normalized
+    )
+    if company_overview or working_hours:
+        # Match headings, not company names or factual answer text.
+        pattern = r"^(welcome|about|company overview|introduction)\b" if company_overview else r"\bworking hours\b"
+        for paragraph in paragraphs:
+            if re.search(pattern, paragraph.get("section", ""), re.I):
+                # Keep the entire relevant paragraph, including core hours.
+                # No unrelated paragraphs or similarity scores are printed.
+                return paragraph["text"]
 
-    # Convert the question into an embedding.
-    query_embedding = embed_query(search_query)
-
-    # Search the FAISS index.
-    # Set debug=True whenever debugging is required.
-    if overview:
-        results = search_index(
-            paragraph_index, query_embedding, paragraphs,
-            k=1, threshold=threshold, debug=debug
-        )
-    else:
-        results = search_index(
-            sentence_index, query_embedding, sentences,
-            k=1, threshold=threshold, debug=debug
-        )
-
+    # For other questions, retain semantic FAISS retrieval using the
+    # separate paragraph/sentence indexes as before.
+    query_embedding = embed_query(query)
+    results = search_index(
+        paragraph_index if overview else sentence_index,
+        query_embedding, paragraphs if overview else sentences,
+        k=3, threshold=threshold, debug=debug
+    )
     if not results:
         return None
-
-    # Print at most three sentences for an overview, or one for details.
-    # No raw chunks, metadata or similarity scores are shown to the user.
-    return " ".join(split_sentences(results[0]["text"])[:3 if overview else 1])
+    return results[0]["text"]
 
 
 if __name__ == "__main__":
@@ -357,7 +453,7 @@ if __name__ == "__main__":
     # Ask the user a question.
     while True:
         try:
-            query = input("\nEnter a question: ").strip()
+            query = input("\nEnter a question or type 'exit' to quit: ").strip()
         except (EOFError, KeyboardInterrupt):
             print("\nGoodbye!")
             break
@@ -415,4 +511,13 @@ if __name__ == "__main__":
 # 11. Resolved the handbook path relative to the current Python file.
 # 12. No generated or hardcoded answer: all returned sentences come from
 #     the actual source document. No additional third-party library needed.
+# -------------------------------------------------------------------------
+
+# -------------------------------------------------------------------------
+# FOLLOW-UP FIX - Preserve document structure and explicitly route overview questions.
+# 1. Preserve numbered headings as section metadata and skip the table of contents.
+# 2. Match company/business overview and working-hours queries to their sections.
+# 3. Return the introductory paragraph from the selected section, not a hardcoded answer.
+# 4. Keep FAISS retrieval for all other questions, the existing loop and debug settings.
+# 5. Previous implementation and comments remain above for reference.
 # -------------------------------------------------------------------------

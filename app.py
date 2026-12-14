@@ -12,6 +12,7 @@ CHUNK_SIZE = 150
 CHUNK_OVERLAP = 30
 TOP_K = 3                 # number of passages returned by the search
 MAX_SUMMARY_TOKENS = 500  # t5-small reads at most 512 tokens
+MIN_ANSWER_SCORE = 0.35  # below this, the document probably doesn't answer the question
 
 @st.cache_resource
 def get_summarizer():
@@ -96,10 +97,20 @@ if "chunks" in st.session_state:
 
             # 1. Direct answer: the sentence of the passages closest to the question
             answer, answer_score = find_best_sentence(query_embedding, texts)
-            if answer:
-                st.subheader("Answer")
-                st.success(answer)
-                st.caption(f"Exact sentence from {results[0]['source']} (similarity: {answer_score:.2f})")
+            if not answer or answer_score < MIN_ANSWER_SCORE:
+                st.warning(
+                    "I couldn't find a clear answer to this question in the document. "
+                    "The closest passages are shown below."
+                )
+                st.subheader("Sources")
+                for result in results:
+                    with st.expander(f"{result['source']} - chunk {result['chunk_id']} (score: {result['score']:.2f})"):
+                        st.write(result["text"])
+                st.stop()
+
+            st.subheader("Answer")
+            st.success(answer)
+            st.caption(f"Exact sentence from {results[0]['source']} (similarity: {answer_score:.2f})")
     
             # 2. Summary of the retrieved passages (context)
             tokenizer, model = get_summarizer()
@@ -114,9 +125,10 @@ if "chunks" in st.session_state:
             
             st.subheader("Summary of the context:")
             st.write(summary)
+            st.caption("⚠️ AI-generated summary: it may contain errors. Check the sources below.")
             st.caption(f"Summary generated in {duration:.1f} seconds")
 
-            st.subheader("Relevant passages")
+            st.subheader("Sources")
             for result in results:
                 title = (
                     f"{result['source']} - chunk {result['chunk_id']} "

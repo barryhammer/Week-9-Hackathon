@@ -23,6 +23,7 @@ def is_complete(sentence):
         len(sentence.split()) >= MIN_WORDS
         and sentence[0].isupper()
         and sentence[-1] in ".!?"
+        and not re.search(r"\b\d+\.$", sentence)  # table-of-contents piece like "... Holidays 4."
     )
 
 

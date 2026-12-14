@@ -2,7 +2,16 @@ from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 
 import re
 
+
 MODEL_NAME = "t5-small"
+# Numbered section headings like "2. WORKING HOURS AND REMOTE WORK "
+HEADING_PATTERN = r"\b\d+\.\s+(?:[A-Z][A-Z&/\-]+\s+)+(?=[A-Z][a-z])"
+
+
+def remove_headings(text):
+    """Remove numbered uppercase section headings so they don't end up in the summary."""
+    return re.sub(HEADING_PATTERN, "", text)
+
 
 
 def load_model(model_name=MODEL_NAME):
@@ -14,7 +23,8 @@ def load_model(model_name=MODEL_NAME):
 
 def summarize(text, tokenizer, model, max_length=120, min_length=30 ,num_beams=4 ,no_repeat_ngram_size=3):
     """Generate a short summary of the given text."""
-    full_text = f"summarize: {text}"
+    full_text = f"summarize: {remove_headings(text)}"
+    
     inputs = tokenizer(full_text, return_tensors="pt", max_length=512, truncation=True)
     outputs = model.generate(
         **inputs, 

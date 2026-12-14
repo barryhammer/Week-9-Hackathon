@@ -101,6 +101,13 @@ def search_index(
                 **chunks[chunk_index],
                 "score": float(score)
             }
+
+            # FIX: Add the matching result to the results list.
+            results.append(result)
+
+    # FIX: Return all accepted search results.
+    return results
+
     """
     Enable debugging whenever necessary.
     results = search_index(
@@ -219,9 +226,16 @@ if __name__ == "__main__":
         query_embedding = embed_query(query)
 
         # Search the FAISS index.
+        # Set debug=True whenever debugging is required.
         print("Searching FAISS index...")
+
         results = search_index(
-            index, query_embedding, chunks, k=3, threshold=0.3
+            index,
+            query_embedding,
+            chunks,
+            k=3,
+            threshold=0.3,
+            debug=False
         )
 
         # Display the results.

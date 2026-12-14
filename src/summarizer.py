@@ -24,7 +24,7 @@ def summarize(text, tokenizer, model, max_length=120, min_length=30 ,num_beams=4
         no_repeat_ngram_size=no_repeat_ngram_size
     )
     summary = tokenizer.decode(outputs[0], skip_special_tokens=True)
-    return capitalize_sentences(summary)
+    return capitalize_sentences(remove_quotes(summary))
 
 
 
@@ -42,10 +42,13 @@ def select_passages(texts, tokenizer, max_tokens=500):
         n_tokens = len(tokenizer.encode(text))
         if total + n_tokens > max_tokens:
             break
-        
+
         selected.append(text)
         total += n_tokens
     return selected
+
+def remove_quotes(text):
+    return re.sub(r"(?<!\w)'|'(?!\w)", "", text)
 
 
 if __name__ == "__main__":

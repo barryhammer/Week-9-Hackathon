@@ -3,8 +3,9 @@ import streamlit as st
 
 from src.upload import save_uploaded_file
 from src.chunking import clean_text, chunk_text
-from src.summarizer import load_model, summarize
+from src.summarizer import load_model, summarize, select_passages
 from src.mock_search import mock_search
+
 
 @st.cache_resource
 def get_summarizer():
@@ -13,20 +14,44 @@ def get_summarizer():
 
 st.title("Document Search App")
 
-# ---------- 1. Upload ----------
-uploaded_file = st.file_uploader("Upload your document", type=["pdf", "docx", "txt"])
-if uploaded_file is not None:
-    saved_path = save_uploaded_file(uploaded_file)
+CHUNK_SIZE = 150
+CHUNK_OVERLAP = 30
+MAX_SUMMARY_TOKENS = 500  # t5-small reads at most 512 tokens
 
-    # TEMPORARY: read .txt directly until the extraction function is ready
-    if saved_path.suffix.lower() == ".txt":
-        text = saved_path.read_text(encoding="utf-8")
-        chunks = chunk_text(clean_text(text), source=uploaded_file.name)
-        st.session_state["chunks"] = chunks
-        st.success(f"{uploaded_file.name} uploaded: {len(chunks)} chunks created.")
-    else:
-        st.warning("PDF and DOCX support is coming soon.")
-    
+# ---------- 1. Upload ----------
+uploaded_file = st.file_uploader("Upload your document", type=["txt"])
+if uploaded_file is None:
+    st.session_state.pop("chunks", None)
+    st.session_state.pop("file_key", None)
+else:
+    # name + size: detects a new file, even if it has the same name
+    file_key = f"{uploaded_file.name}-{uploaded_file.size}"
+
+    if st.session_state.get("file_key") != file_key:
+        # new or changed file: clear old data first
+        st.session_state.pop("chunks", None)
+        st.session_state["file_key"] = file_key
+
+        saved_path = save_uploaded_file(uploaded_file)
+        text = clean_text(saved_path.read_text(encoding="utf-8"))
+
+        if not text:
+            st.error("This document is empty.")
+        else:
+            chunks = chunk_text(
+                text,
+                source=uploaded_file.name,
+                chunk_size=CHUNK_SIZE,
+                overlap=CHUNK_OVERLAP,
+            )
+            st.session_state["chunks"] = chunks
+            st.success(f"{uploaded_file.name} uploaded: {len(chunks)} chunks created.")
+
+if "chunks" in st.session_state:
+    st.caption(f"Current document: {uploaded_file.name} ({len(st.session_state['chunks'])} chunks)")
+
+
+
 
 # ---------- 2. Question ----------
 
@@ -49,9 +74,13 @@ if "chunks" in st.session_state:
         
             tokenizer, model = get_summarizer()
 
-            concatenated_text = " ".join(result["text"] for result in results)
+            texts = [result["text"] for result in results]
+            selected = select_passages(texts, tokenizer, MAX_SUMMARY_TOKENS)
+            concatenated_text = " ".join(selected)
+            
             with st.spinner("Generating summary..."):
                 start = time.perf_counter()
+                # num_beams=1: same ROUGE scores as 4 but 1.6x faster on CPU (see evaluation/)
                 summary =  summarize(concatenated_text, tokenizer, model, num_beams=1)
                 duration = time.perf_counter() - start
             

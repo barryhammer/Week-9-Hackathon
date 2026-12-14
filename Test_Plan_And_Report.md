@@ -48,10 +48,6 @@ git rev-parse --short HEAD
 
 **Comments / actual result / evidence:**
 
-______________________________________________________________________
-
-______________________________________________________________________
-
 ### SET-02 – Activate the virtual environment
 
 Use the command matching the existing environment (run only one):
@@ -68,10 +64,6 @@ Alternatives: `.\.venv\Scripts\Activate.ps1` or `.\venv\Scripts\Activate.ps1`.
 
 **Comments / actual result / evidence:**
 
-______________________________________________________________________
-
-______________________________________________________________________
-
 ### SET-03 – Verify the Python interpreter
 
 ```powershell
@@ -81,13 +73,11 @@ python -c "import sys; print(sys.executable)"
 
 **Expected result:** Python 3.13 when using the existing 3.13 environment; executable path points inside the active environment.
 
-**Result (Pass / Fail / Blocked / Not Run):** ____________________
+**Result (Pass / Fail / Blocked / Not Run):** 🟢 **Pass**
 
 **Comments / actual result / evidence:**
 
-______________________________________________________________________
-
-______________________________________________________________________
+I downgraded from Python 3.14 to 3.13. I was having compatibility problems using PyTorch and working with sentence-transformers.
 
 ### SET-04 – Install and verify dependencies
 
@@ -98,13 +88,9 @@ python -m pip check
 
 **Expected result:** Dependencies install successfully and pip reports `No broken requirements found.`
 
-**Result (Pass / Fail / Blocked / Not Run):** ____________________
+**Result (Pass / Fail / Blocked / Not Run):** 🟢 **Pass**
 
 **Comments / actual result / evidence:**
-
-______________________________________________________________________
-
-______________________________________________________________________
 
 ### SET-05 – Verify Streamlit
 
@@ -114,13 +100,11 @@ python -m streamlit --version
 
 **Expected result:** The Streamlit version is displayed without errors. Keep the virtual environment active for subsequent tests.
 
-**Result (Pass / Fail / Blocked / Not Run):** ____________________
+**Result (Pass / Fail / Blocked / Not Run):** 🟢 **Pass**
 
 **Comments / actual result / evidence:**
 
-______________________________________________________________________
-
-______________________________________________________________________
+Streamlit, version 1.68.0
 
 ## 3. Component and functional tests
 
@@ -134,13 +118,9 @@ python -c "import streamlit, faiss, numpy, torch, transformers, sentence_transfo
 
 **Expected result:** `All required imports successful`
 
-**Result (Pass / Fail / Blocked / Not Run):** ____________________
+**Result (Pass / Fail / Blocked / Not Run):** 🟢 **Pass**
 
 **Comments / actual result / evidence:**
-
-______________________________________________________________________
-
-______________________________________________________________________
 
 ### Test 2 – Document availability and extraction (TC-03)
 
@@ -154,13 +134,9 @@ python -c "from pathlib import Path; text = Path('data/samples/sample_handbook.t
 
 **Expected result:** The first 500 characters of the Brightleaf Analytics employee handbook are displayed. Actual upload behavior is tested in Test 8.
 
-**Result (Pass / Fail / Blocked / Not Run):** ____________________
+**Result (Pass / Fail / Blocked / Not Run):** 🟢 **Pass**
 
 **Comments / actual result / evidence:**
-
-______________________________________________________________________
-
-______________________________________________________________________
 
 ### Test 3 – Text cleaning and chunking (TC-04)
 
@@ -174,18 +150,18 @@ python -m src.chunking
 
 | ID | Expected result | Pass / Fail | Comments / actual result |
 | --- | --- | --- | --- |
-| CH-01 | Cleaned word count is displayed. |  |  |
-| CH-02 | Number of chunks is displayed. |  |  |
-| CH-03 | Each chunk has a unique ID. |  |  |
-| CH-04 | Chunks contain up to 150 words. |  |  |
-| CH-05 | Page markers and repeated headers are removed. |  |  |
-| CH-06 | Adjacent full-sized chunks overlap by 30 words. |  |  |
+| CH-01 | Cleaned word count is displayed. | 🟢 **Pass** | 1205 words for Brightleaf Analytics file |
+| CH-02 | Number of chunks is displayed. | 🟢 **Pass** | 10 chunks |
+| CH-03 | Each chunk has a unique ID. | 🟢 **Pass** |  |
+| CH-04 | Chunks contain up to 150 words. | 🟢 **Pass** |  |
+| CH-05 | Page markers and repeated headers are removed. | 🟢 **Pass** |  |
+| CH-06 | Adjacent full-sized chunks overlap by 30 words. | 🟢 **Pass** |  |
 
 ### Test 4 – Document and query embeddings (TC-05, TC-06)
 
 **File:** `src/embeddings.py`
 
-**Objective:** Verify that all-MiniLM-L6-v2 converts text and questions into numerical vectors on the CPU. First execution may require a model download.
+**Objective:** Verify that `all-MiniLM-L6-v2` converts text and questions into numerical vectors on the CPU. First execution may require a model download.
 
 ```powershell
 python -m src.embeddings
@@ -193,8 +169,8 @@ python -m src.embeddings
 
 | ID | Test | Expected result | Pass / Fail | Comments / actual result |
 | --- | --- | --- | --- | --- |
-| EM-01 | Document embeddings | Shape (2, 384) |  |  |
-| EM-02 | Query embedding | Shape (1, 384) |  |  |
+| EM-01 | Document embeddings | Shape (2, 384) | 🟢 **Pass** |  |
+| EM-02 | Query embedding | Shape (1, 384) | 🟢 **Pass** |  |
 
 ### Test 5 – FAISS index and search (TC-07 through TC-12)
 
@@ -210,33 +186,29 @@ python -m src.vector_store
 
 **Index creation and startup:**
 
-**Result (Pass / Fail / Blocked / Not Run):** ____________________
+**Result (Pass / Fail / Blocked / Not Run):** 🟢 **Pass**
 
 **Comments / actual result / evidence:**
-
-______________________________________________________________________
-
-______________________________________________________________________
 
 Enter each input separately. Restart the program before VS-15 so uppercase exit can be tested independently. Equivalent factual wording is acceptable.
 
 | ID | Question or input | Expected answer / behavior | Pass / Fail | Comments / actual result |
 | --- | --- | --- | --- | --- |
-| VS-01 | What are the working hours? | 37.5 hours per week |  |  |
-| VS-02 | How many paid leave days do employees receive? | 25 days per year |  |  |
-| VS-03 | How many days must employees work in the office? | At least two days per week |  |  |
-| VS-04 | What is the home-office budget? | 400 euros |  |  |
-| VS-05 | What is the annual training budget? | 1,200 euros |  |  |
-| VS-06 | How often are laptops replaced? | Every three years |  |  |
-| VS-07 | Is two-factor authentication mandatory? | Yes |  |  |
-| VS-08 | Tell me about the company. | Relevant information about Brightleaf Analytics |  |  |
-| VS-09 | What is the capital of Australia? | Information not available |  |  |
-| VS-10 | Empty input | Please enter a valid question |  |  |
-| VS-11 | Input containing only spaces | Please enter a valid question |  |  |
-| VS-12 | What are some important information I should know? | Relevant handbook information |  |  |
-| VS-13 | Several consecutive questions | Program continues without restarting |  |  |
-| VS-14 | exit | Goodbye! Program terminates |  |  |
-| VS-15 | EXIT | Goodbye! Program terminates |  |  |
+| VS-01 | What are the working hours? | 37.5 hours per week | 🟢 **Pass** |  |
+| VS-02 | How many paid leave days do employees receive? | 25 days per year | 🟢 **Pass** |  |
+| VS-03 | How many days must employees work in the office? | At least two days per week | 🟢 **Pass** |  |
+| VS-04 | What is the home-office budget? | 400 euros | 🟢 **Pass** |  |
+| VS-05 | What is the annual training budget? | 1,200 euros | 🟢 **Pass** |  |
+| VS-06 | How often are laptops replaced? | Every three years | 🟢 **Pass** |  |
+| VS-07 | Is two-factor authentication mandatory? | Yes | 🟢 **Pass** |  |
+| VS-08 | Tell me about the company. | Relevant information about Brightleaf Analytics | 🟢 **Pass** |  |
+| VS-09 | What is the capital of Australia? | Information not available | 🟢 **Pass** |  |
+| VS-10 | Empty input | Please enter a valid question | 🟢 **Pass** |  |
+| VS-11 | Input containing only spaces | Please enter a valid question | 🟢 **Pass** |  |
+| VS-12 | What are some important information I should know? | Relevant handbook information | 🔴 **Fail** | Failure is not deemed blocking, release with known issue. |
+| VS-13 | Several consecutive questions | Program continues without restarting | 🟢 **Pass** | Last question is answered |
+| VS-14 | exit | Goodbye! Program terminates | 🟢 **Pass** |  |
+| VS-15 | EXIT | Goodbye! Program terminates | 🟢 **Pass** |  |
 
 **Known limitation:** VS-12 previously returned “Information not available.” Record a failure if the issue persists, even if accepted for the class delivery.
 
@@ -254,12 +226,12 @@ python src/summarizer.py
 
 | ID | Expected result | Pass / Fail | Comments / actual result |
 | --- | --- | --- | --- |
-| SUM-01 | T5-small loads successfully. |  |  |
-| SUM-02 | Sample document is processed. |  |  |
-| SUM-03 | A readable summary is generated. |  |  |
-| SUM-04 | Summary is shorter than the source passage. |  |  |
-| SUM-05 | Important facts and numerical values are preserved. |  |  |
-| SUM-06 | No unsupported information is introduced. |  |  |
+| SUM-01 | T5-small loads successfully. | 🟢 **Pass** |  |
+| SUM-02 | Sample document is processed. | 🟢 **Pass** |  |
+| SUM-03 | A readable summary is generated. | 🟢 **Pass** |  |
+| SUM-04 | Summary is shorter than the source passage. | 🟢 **Pass** |  |
+| SUM-05 | Important facts and numerical values are preserved. | 🟢 **Pass** |  |
+| SUM-06 | No unsupported information is introduced. | 🟢 **Pass** |  |
 
 Exact wording need not match a reference if the meaning is correct.
 
@@ -277,23 +249,19 @@ python -m evaluation.evaluate_summarizer
 
 | ID | Expected result | Pass / Fail | Comments / actual result |
 | --- | --- | --- | --- |
-| EV-01 | Both beam configurations finish and report all ROUGE scores. |  |  |
-| EV-02 | Average generation time is reported for both settings; compare results. |  |  |
+| EV-01 | Both beam configurations finish and report all ROUGE scores. | 🟢 **Pass** |  |
+| EV-02 | Average generation time is reported for both settings; compare results. | 🟢 **Pass** |  |
 
 #### Recorded evaluation metrics
 
 | Metric | 1 beam | 4 beams |
 | --- | --- | --- |
-| ROUGE-1 (individual words) |  |  |
-| ROUGE-2 (consecutive word pairs) |  |  |
-| ROUGE-L (longest common subsequence) |  |  |
-| Average generation time (seconds) |  |  |
+| ROUGE-1 (individual words) | 0.4682 | 0.4241 |
+| ROUGE-2 (consecutive word pairs) | 0.2693 | 0.2632 |
+| ROUGE-L (longest common subsequence) | 0.3830 | 0.3717 |
+| Average generation time (seconds) | 2.3048 | 5.2882 |
 
 **Performance observations / quality trade-offs:**
-
-______________________________________________________________________
-
-______________________________________________________________________
 
 ### Test 8 – Streamlit application (TC-16 through TC-18)
 
@@ -311,14 +279,14 @@ If the browser does not open automatically, navigate to [http://localhost:8501](
 
 | ID | Test | Expected result | Pass / Fail | Comments / actual result |
 | --- | --- | --- | --- | --- |
-| UI-01 | Open the application | Document Search App title is displayed |  |  |
-| UI-02 | Upload sample_handbook.txt | File is uploaded successfully |  |  |
-| UI-03 | Verify the chunk count | Number of created chunks is displayed |  |  |
-| UI-04 | Upload an empty text file | An appropriate error message is displayed |  |  |
-| UI-05 | Attempt to upload a PDF | Unsupported file type |  |  |
-| UI-06 | Attempt to upload a Word document | Unsupported file type |  |  |
-| UI-07 | Upload a different text document | Old document chunks are replaced |  |  |
-| UI-08 | Remove the uploaded document | Question interface is cleared |  |  |
+| UI-01 | Open the application | Document Search App title is displayed | 🟢 **Pass** |  |
+| UI-02 | Upload sample_handbook.txt | File is uploaded successfully | 🟢 **Pass** |  |
+| UI-03 | Verify the chunk count | Number of created chunks is displayed | 🟢 **Pass** | sample_handbook.txt uploaded: 10 chunks created. |
+| UI-04 | Upload an empty text file | An appropriate error message is displayed | 🟢 **Pass** |  |
+| UI-05 | Attempt to upload a PDF | Unsupported file type | 🟢 **Pass** | Will be updated in a later version |
+| UI-06 | Attempt to upload a Word document | Unsupported file type | 🟢 **Pass** | Will be updated in a later version |
+| UI-07 | Upload a different text document | Old document chunks are replaced | 🟢 **Pass** |  |
+| UI-08 | Remove the uploaded document | Question interface is cleared | 🟢 **Pass** |  |
 
 The current version is expected to support .txt only. Rejection of PDF and Word uploads is expected behavior. Reload the sample handbook before the next tests.
 
@@ -326,13 +294,13 @@ The current version is expected to support .txt only. Rejection of PDF and Word 
 
 | ID | Test | Expected result | Pass / Fail | Comments / actual result |
 | --- | --- | --- | --- | --- |
-| UI-09 | Search using a valid question | Relevant passages are displayed |  |  |
-| UI-10 | Click Search with no question | Validation warning appears |  |  |
-| UI-11 | Expand a retrieved passage | Passage text is displayed |  |  |
-| UI-12 | Generate summary | Readable summary appears |  |  |
-| UI-13 | Verify performance information | Summary generation time is displayed |  |  |
-| UI-14 | Ask another question | New results are displayed |  |  |
-| UI-15 | Ask an unrelated question | Application indicates that information is unavailable |  |  |
+| UI-09 | Search using a valid question | Relevant passages are displayed | 🟢 **Pass** |  |
+| UI-10 | Click Search with no question | Validation warning appears | 🟢 **Pass** |  |
+| UI-11 | Expand a retrieved passage | Passage text is displayed | 🟢 **Pass** |  |
+| UI-12 | Generate summary | Readable summary appears | 🟢 **Pass** |  |
+| UI-13 | Verify performance information | Summary generation time is displayed | 🟢 **Pass** |  |
+| UI-14 | Ask another question | New results are displayed | 🟢 **Pass** |  |
+| UI-15 | Ask an unrelated question | Application indicates that information is unavailable | 🟢 **Pass** |  |
 
 Keep Streamlit running for integration tests. Stop it afterward with Ctrl+C in the terminal.
 

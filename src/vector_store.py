@@ -34,14 +34,21 @@ def build_index(embeddings):
 
     return index
 
-
-def search_index(index, query_embedding, chunks, k=3, threshold=0.4):
+def search_index(
+    index,
+    query_embedding,
+    chunks,
+    k=3,
+    threshold=0.3,
+    debug=False
+):
+    """Search FAISS and return the most relevant document chunks."""
 
     # Check that the index contains vectors.
     if index.ntotal == 0:
         raise ValueError("The FAISS index is empty.")
 
-    # Make sure the original chunks correspond to the stored vectors.
+    # Verify that the chunk and embedding counts match.
     if len(chunks) != index.ntotal:
         raise ValueError("Chunk and embedding counts do not match.")
 
@@ -51,7 +58,7 @@ def search_index(index, query_embedding, chunks, k=3, threshold=0.4):
     )
 
     # Verify that the query has the correct dimensions.
-    if query_embedding.shape != (1, index.d):   # index.d - Returns the number of dimensions in each vector.
+    if query_embedding.shape != (1, index.d):
         raise ValueError("Invalid query embedding dimensions.")
 
     # Validate the number of requested results.
@@ -61,30 +68,46 @@ def search_index(index, query_embedding, chunks, k=3, threshold=0.4):
     # Avoid requesting more results than the index contains.
     k = min(k, index.ntotal)
 
-    # Search the database for the k most similar vectors.
+    # Search the FAISS database.
     scores, indices = index.search(query_embedding, k)
-        # scores - Contains the similarity scores.
-        # indices - Contains the positions of the matching vectors.
+
+    # Display debugging information only when enabled.
+    if debug:
+
+        print("\n--- FAISS DEBUG RESULTS ---")
+        print(f"Similarity threshold: {threshold}")
+
+        for score, chunk_index in zip(scores[0], indices[0]):
+
+            if chunk_index != -1:
+                print(f"\nChunk ID: {chunk_index}")
+                print(f"Raw similarity score: {score:.4f}")
+                print(f"Accepted: {score >= threshold}")
+                print(f"Text: {chunks[chunk_index]['text']}")
+
+        print("\n--- END DEBUG RESULTS ---")
 
     # Create a list to hold the search results.
     results = []
 
-    # Match each returned vector to its original text chunk.
+    # Match each vector to its original text chunk.
     for score, chunk_index in zip(scores[0], indices[0]):
 
         # Only return results that meet the similarity threshold.
         if chunk_index != -1 and score >= threshold:
 
-            # Preserve the original chunk text and metadata.
+            # Preserve the original chunk and its metadata.
             result = {
                 **chunks[chunk_index],
                 "score": float(score)
             }
-
-            results.append(result)
-
-    return results
-
+    """
+    Enable debugging whenever necessary.
+    results = search_index(
+        index, query_embedding, chunks, debug=True
+    )
+    """
+   
 """
 Legacy code - This code was originally written by ChatGPT with three hard coded chunks. 
 if __name__ == "__main__":
@@ -198,7 +221,7 @@ if __name__ == "__main__":
         # Search the FAISS index.
         print("Searching FAISS index...")
         results = search_index(
-            index, query_embedding, chunks, k=3
+            index, query_embedding, chunks, k=3, threshold=0.3
         )
 
         # Display the results.

@@ -1,0 +1,153 @@
+HARBORSTONE LOGISTICS
+Employee Handbook
+Version 1.4 - Last updated: November 2026
+
+Table of Contents
+1. Welcome to Harborstone
+2. Working Hours and Shift Arrangements
+3. Annual Leave and Holidays
+4. Equipment and Workplace Safety
+5. Pay and Expenses
+6. Training and Career Development
+7. Information Security
+8. Customer Service and Delivery Operations
+9. Employee Wellbeing and Benefits
+10. Conduct and Reporting Concerns
+11. Joining and Leaving the Company
+12. Useful Contacts
+
+1. Welcome to Harborstone
+
+Harborstone Logistics was founded in 2018 in Rotterdam by two former freight coordinators. We provide warehousing, inventory management and delivery coordination services for independent retailers and manufacturers across Europe. Our headquarters are in Rotterdam, with regional distribution centers in Antwerp and Hamburg.
+
+Our mission is to make the movement of goods reliable, transparent and environmentally responsible. Our customers range from small businesses shipping a few boxes each week to manufacturers requiring daily deliveries. We aim to reduce unnecessary transport journeys by combining shipments whenever practical.
+
+Our three core values are accountability, cooperation and continuous improvement. Employees are encouraged to identify inefficient processes and suggest practical solutions. We believe that operational reliability depends on honest reporting, accurate records and respectful communication between departments.
+
+This fictional handbook describes internal company policies for training and software testing purposes.
+
+2. Working Hours and Shift Arrangements
+
+The standard working week consists of 40 hours spread over five days. Office employees normally work Monday through Friday from 08:30 to 17:00, including an unpaid 30-minute lunch break. Employees may adjust their start time by up to one hour with their manager's approval.
+
+Warehouse employees follow one of two shifts. The morning shift begins at 06:00 and finishes at 14:30. The afternoon shift begins at 14:00 and finishes at 22:30. Schedules are published every Thursday for the following week.
+
+Office employees may work remotely up to two days per week after completing their probation period. Warehouse positions generally require on-site attendance. Remote work requests should be entered in the staff scheduling portal at least two working days in advance.
+
+Overtime must be approved by a department supervisor before it is worked. Employees record their actual hours in the company timekeeping system before the end of each Friday. Any missing or incorrect entries should be reported to the payroll team.
+
+3. Annual Leave and Holidays
+
+Full-time employees receive 25 days of paid annual leave per calendar year, excluding public holidays. Part-time employees receive a proportional allowance based on their contracted hours. The leave year begins on January 1 and ends on December 31.
+
+Employees should submit annual leave requests at least ten working days before the proposed start date. Requests covering more than ten consecutive working days require approval from both the employee's manager and the operations director.
+
+Up to five unused annual leave days may be carried forward into the next calendar year. These days should be used by March 31. Managers are encouraged to help employees plan their leave throughout the year.
+
+Employees who are unable to work because of illness must contact their supervisor before their scheduled start time. If the illness continues for more than three consecutive working days, the employee should contact the People Operations team to discuss the reporting procedure.
+
+The company also provides one paid volunteering day per year for approved community activities.
+
+4. Equipment and Workplace Safety
+
+Office employees receive a company laptop, a headset and access to approved software. Warehouse employees receive protective footwear, a high-visibility vest and any additional equipment required for their assigned duties. Company equipment remains the property of Harborstone Logistics.
+
+All new warehouse employees must complete a safety orientation before entering operational storage areas. Only employees who have completed the required equipment-specific training and received authorization may operate powered handling equipment.
+
+Emergency exits and marked pedestrian routes must remain unobstructed at all times. Employees should immediately report damaged shelving, leaking packages, defective equipment or other hazards to the site supervisor. Near misses must also be recorded, even when nobody was injured.
+
+Employees must not attempt to repair company electrical equipment themselves. Defective equipment should be removed from service and reported to the Facilities team.
+
+Lost or damaged company equipment must be reported as soon as possible. Replacement requests are submitted through the internal equipment portal.
+
+5. Pay and Expenses
+
+Salaries are paid on the 25th day of each month. If the 25th falls on a weekend or a banking holiday, payment is normally made on the preceding working day. Electronic payslips are available through the employee portal.
+
+Employees may claim reasonable business travel expenses that have been approved in advance. Receipts must be attached to each claim. Expense reports submitted by the fifth working day of a month are processed during that month's reimbursement cycle.
+
+The maximum reimbursement for an ordinary business lunch is 22 euros per person. Overnight accommodation requires prior written approval from a department manager.
+
+Employees using their personal mobile phone for approved business purposes may claim a monthly allowance of 18 euros. Personal entertainment, ordinary commuting costs and fines are not reimbursable under the standard expense policy.
+
+Questions regarding salary payments or reimbursements should be directed to the Finance team.
+
+6. Training and Career Development
+
+New employees complete a six-week onboarding program. During the first week, they meet their supervisor, receive equipment and complete essential safety and security training. Each employee is assigned an onboarding partner who can answer practical questions.
+
+Full-time employees receive an annual professional development budget of 750 euros. The budget may be used for approved courses, examinations, professional books or industry conferences. Requests should describe how the proposed activity relates to current responsibilities or career development.
+
+Performance conversations take place in February and August. Employees and their managers agree on measurable goals, discuss achievements and identify areas where additional support is needed.
+
+Internal vacancies are advertised on the employee portal for at least seven calendar days before external recruitment begins. Employees wishing to change departments are encouraged to discuss their interests with their manager.
+
+7. Information Security
+
+Customer records, shipment details, supplier contracts and employee information are classified as confidential. Access is granted according to an employee's job responsibilities. Employees must not copy confidential information to personal devices or unapproved online services.
+
+Multi-factor authentication is required for company email and all systems that contain customer information. Employees must lock their computer screens whenever they leave their workstation.
+
+Suspected phishing messages, lost devices and accidental disclosure of information should be reported immediately to the Information Security team. Employees should avoid forwarding suspicious attachments to colleagues.
+
+Company passwords must not be shared. Requests for additional system permissions must be submitted by the employee's manager through the access management portal.
+
+External AI tools may only be used for work when specifically approved by Information Security. Customer addresses, private contracts and employee records must never be entered into public AI services.
+
+8. Customer Service and Delivery Operations
+
+Customer service is available Monday through Friday from 07:00 to 19:00. Standard customer inquiries should receive an initial response within four business hours. Urgent delivery issues should be escalated to the duty coordinator.
+
+Every shipment is assigned a unique tracking number. Employees must verify the destination address, parcel count and shipment reference before confirming dispatch. Inventory discrepancies should be recorded in the warehouse management system before the shipment is released.
+
+If a delivery cannot be completed, the driver records the reason and notifies the dispatch team. Customers are informed of the next available delivery opportunity. Employees must not promise compensation or delivery dates that have not been authorized.
+
+Customer complaints are recorded in the service portal. Complaints concerning damaged goods require photographs or other supporting documentation when available. A supervisor reviews unresolved complaints after two business days.
+
+The company reviews delivery performance every month using three primary metrics: on-time delivery rate, inventory accuracy and customer satisfaction.
+
+9. Employee Wellbeing and Benefits
+
+Harborstone offers employees an annual wellbeing allowance of 300 euros for approved recreational activities. Eligible expenses include fitness memberships, swimming classes and organized sports activities. Claims are submitted through the benefits portal with appropriate receipts.
+
+Employees may access a confidential employee assistance service for personal or workplace concerns. Managers do not receive details of individual consultations.
+
+Each distribution center has a designated break area with drinking water, a refrigerator and basic kitchen facilities. Employees are encouraged to take their scheduled breaks away from operational work areas.
+
+The company organizes two staff appreciation events each year, normally in June and December. Participation is voluntary and employees are not expected to attend outside their scheduled working hours.
+
+10. Conduct and Reporting Concerns
+
+All employees are expected to treat colleagues, customers, contractors and visitors with respect. Harassment, discrimination, bullying and deliberate falsification of business records are unacceptable.
+
+Employees who experience or witness inappropriate behavior may speak with their supervisor, People Operations or the confidential reporting contact. Concerns should be handled discreetly and employees should not face retaliation for reporting concerns in good faith.
+
+Gifts from suppliers valued at more than 35 euros require written approval from management. Cash gifts must not be accepted. Employees must disclose any personal relationship that could influence purchasing decisions.
+
+Social media posts must not reveal confidential shipment information or photographs of restricted operational areas. Employees speaking publicly on behalf of the company require authorization from the Communications team.
+
+11. Joining and Leaving the Company
+
+The standard probation period in this fictional policy is two months. New employees receive a progress review after four weeks and a final onboarding review near the end of probation.
+
+Employees leaving the company should agree on a handover plan with their manager. The plan includes outstanding assignments, relevant project documentation and the transfer of responsibilities.
+
+On the final working day, employees return company equipment, access cards, keys and any issued protective equipment. The IT team removes access to internal systems following the departure checklist.
+
+Former employees should contact People Operations for employment confirmation letters or questions about final administrative arrangements.
+
+12. Useful Contacts
+
+People Operations: people@harborstone.example
+Finance and Payroll: finance@harborstone.example
+IT Support: support@harborstone.example
+Information Security: security@harborstone.example
+Warehouse Operations: operations@harborstone.example
+Facilities: facilities@harborstone.example
+Customer Service: service@harborstone.example
+Training and Development: learning@harborstone.example
+Confidential Reporting: ethics@harborstone.example
+
+The addresses above are fictional and are intended only for testing and demonstration.
+
+End of Employee Handbook

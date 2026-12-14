@@ -4,7 +4,14 @@ import streamlit as st
 from src.upload import save_uploaded_file
 from src.chunking import clean_text, chunk_text
 from src.summarizer import load_model, summarize
-from src.mock_search import mock_search
+# from src.mock_search import mock_search - Removing to prevent mock searches
+from pathlib import Path
+
+# Functions for generating document and query embeddings.
+from src.embeddings import generate_embeddings, embed_query
+
+# Functions for building and searching the FAISS database.
+from src.vector_store import build_index, search_index
 
 @st.cache_resource
 def get_summarizer():
@@ -14,16 +21,20 @@ def get_summarizer():
 st.title("Document Search App")
 
 # ---------- 1. Upload ----------
-uploaded_file = st.file_uploader("Upload your document", type=["pdf", "docx", "txt"])
-if uploaded_file is not None:
-    saved_path = save_uploaded_file(uploaded_file)
+uploaded_file = st.file_uploader(
+    "Upload your document",
+    type=None,
+    help="Only text (.txt) files are currently supported."
+)
 
-    # TEMPORARY: read .txt directly until the extraction function is ready
-    if saved_path.suffix.lower() == ".txt":
-        text = saved_path.read_text(encoding="utf-8")
-        chunks = chunk_text(clean_text(text), source=uploaded_file.name)
-        st.session_state["chunks"] = chunks
-        st.success(f"{uploaded_file.name} uploaded: {len(chunks)} chunks created.")
+# Validate the uploaded file type.
+if uploaded_file is not None:
+    if Path(uploaded_file.name).suffix.lower() != ".txt":
+        st.error(
+            "The file type you used is not currently supported. "
+            "Please only upload text (.txt) files."
+        )
+        uploaded_file = None
     else:
         st.warning("PDF and DOCX support is coming soon.")
     

@@ -3,7 +3,7 @@ import streamlit as st
 
 from src.upload import save_uploaded_file
 from src.chunking import clean_text, chunk_text
-from src.summarizer import load_model, summarize
+from src.summarizer import load_model, summarize, select_passages
 # from src.mock_search import mock_search - Removing to prevent mock searches
 from pathlib import Path
 

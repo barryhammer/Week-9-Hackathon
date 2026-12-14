@@ -34,6 +34,19 @@ def capitalize_sentences(text):
     capitalized_sentences = [s[:1].upper() + s[1:] for s in sentences]
     return ' '.join(capitalized_sentences)
 
+def select_passages(texts, tokenizer, max_tokens=500):
+    """Keep the passages, in order, as long as their total fits in max_tokens."""
+    selected = []
+    total = 0
+    for text in texts:
+        n_tokens = len(tokenizer.encode(text))
+        if total + n_tokens > max_tokens:
+            break
+        
+        selected.append(text)
+        total += n_tokens
+    return selected
+
 
 if __name__ == "__main__":
     from chunking import clean_text, chunk_text

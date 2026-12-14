@@ -104,10 +104,12 @@ else:
 
 if "chunks" in st.session_state:
 
-    question = st.text_input("Ask a question about your document")
-    search_clicked = st.button("Search")
+    # Allow searches using either Enter or the Search button.
+    with st.form(key="search_form", border=False):
+        question = st.text_input("Ask a question about your document")
+        search_clicked = st.form_submit_button("Search")
 
-    if search_clicked :
+    if search_clicked:
         if question.strip() == "":
             st.warning("Please enter a valid question.")
         else:    
@@ -124,7 +126,7 @@ if "chunks" in st.session_state:
                 query_embedding,
                 chunks,
                 k=3,
-                threshold=0.4,
+                threshold=0.25, # Changed from 0.4, as some results were not being properly identified as relevant to the search.
                 debug=True
             )
 

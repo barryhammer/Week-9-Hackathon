@@ -9,10 +9,10 @@
 | Repository | [Week-9-Hackathon](https://github.com/barryhammer/Week-9-Hackathon/) |
 | Branch | main |
 | Commit / build under test | |
-| Tester(s) | |
-| Execution date | |
+| Tester(s) | Barry Hammer, Yehoudit Bellahsen|
+| Execution date | 14-December-2026|
 | Operating system | |
-| Python version | |
+| Python version | 3.13.7|
 | Test environment | Local CPU / Python virtual environment |
 
 ### Purpose and scope
@@ -44,7 +44,7 @@ git rev-parse --short HEAD
 
 **Expected result:** Local main is up to date with GitHub. Record the tested commit in section 1.
 
-**Result (Pass / Fail / Blocked / Not Run):** ____________________
+**Result (Pass / Fail / Blocked / Not Run):** 🟢 **Pass**
 
 **Comments / actual result / evidence:**
 
@@ -64,7 +64,7 @@ Alternatives: `.\.venv\Scripts\Activate.ps1` or `.\venv\Scripts\Activate.ps1`.
 
 **Expected result:** The active virtual environment name appears in the terminal prompt.
 
-**Result (Pass / Fail / Blocked / Not Run):** ____________________
+**Result (Pass / Fail / Blocked / Not Run):** 🟢 **Pass**
 
 **Comments / actual result / evidence:**
 

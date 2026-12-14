@@ -13,12 +13,17 @@ from src.embeddings import generate_embeddings, embed_query
 # Functions for building and searching the FAISS database.
 from src.vector_store import build_index, search_index
 
+
 @st.cache_resource
 def get_summarizer():
     """Load the tokenizer and model once and cache them."""
     return load_model()
 
 st.title("Document Search App")
+
+CHUNK_SIZE = 150
+CHUNK_OVERLAP = 30
+MAX_SUMMARY_TOKENS = 500  # t5-small reads at most 512 tokens
 
 # ---------- 1. Upload ----------
 uploaded_file = st.file_uploader(
@@ -135,9 +140,13 @@ if "chunks" in st.session_state:
         
             tokenizer, model = get_summarizer()
 
-            concatenated_text = " ".join(result["text"] for result in results)
+            texts = [result["text"] for result in results]
+            selected = select_passages(texts, tokenizer, MAX_SUMMARY_TOKENS)
+            concatenated_text = " ".join(selected)
+            
             with st.spinner("Generating summary..."):
                 start = time.perf_counter()
+                # num_beams=1: same ROUGE scores as 4 but 1.6x faster on CPU (see evaluation/)
                 summary =  summarize(concatenated_text, tokenizer, model, num_beams=1)
                 duration = time.perf_counter() - start
             

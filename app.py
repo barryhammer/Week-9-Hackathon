@@ -3,8 +3,15 @@ import streamlit as st
 
 from src.upload import save_uploaded_file
 from src.chunking import clean_text, chunk_text
-from src.summarizer import load_model, summarize, select_passages
-from src.mock_search import mock_search
+from src.summarizer import load_model, summarize
+# from src.mock_search import mock_search - Removing to prevent mock searches
+from pathlib import Path
+
+# Functions for generating document and query embeddings.
+from src.embeddings import generate_embeddings, embed_query
+
+# Functions for building and searching the FAISS database.
+from src.vector_store import build_index, search_index
 
 
 @st.cache_resource
@@ -19,39 +26,79 @@ CHUNK_OVERLAP = 30
 MAX_SUMMARY_TOKENS = 500  # t5-small reads at most 512 tokens
 
 # ---------- 1. Upload ----------
-uploaded_file = st.file_uploader("Upload your document", type=["txt"])
+uploaded_file = st.file_uploader(
+    "Upload your document",
+    type=None,
+    help="Only text (.txt) files are currently supported."
+)
+
+# Validate the uploaded file type.
+if uploaded_file is not None:
+    if Path(uploaded_file.name).suffix.lower() != ".txt":
+        st.error(
+            "The file type you used is not currently supported. "
+            "Please only upload text (.txt) files."
+        )
+        uploaded_file = None
+    else:
+        st.warning("PDF and DOCX support is coming soon.")
+    
+# Settings for document chunking.
+CHUNK_SIZE = 150
+CHUNK_OVERLAP = 30
+
+# ---------- Process uploaded document ----------
+
 if uploaded_file is None:
+    # Clear previous document data.
     st.session_state.pop("chunks", None)
+    st.session_state.pop("index", None)
     st.session_state.pop("file_key", None)
+
 else:
-    # name + size: detects a new file, even if it has the same name
+    # Identify the currently uploaded file.
     file_key = f"{uploaded_file.name}-{uploaded_file.size}"
 
+    # Only process the document if it is new or changed.
     if st.session_state.get("file_key") != file_key:
-        # new or changed file: clear old data first
-        st.session_state.pop("chunks", None)
-        st.session_state["file_key"] = file_key
 
+        # Remove previous document data.
+        st.session_state.pop("chunks", None)
+        st.session_state.pop("index", None)
+        st.session_state.pop("file_key", None)
+
+        # Save the uploaded document.
         saved_path = save_uploaded_file(uploaded_file)
+
+        # Read and clean the document.
         text = clean_text(saved_path.read_text(encoding="utf-8"))
 
         if not text:
             st.error("This document is empty.")
+
         else:
+            # Split the document into chunks.
             chunks = chunk_text(
                 text,
                 source=uploaded_file.name,
                 chunk_size=CHUNK_SIZE,
-                overlap=CHUNK_OVERLAP,
+                overlap=CHUNK_OVERLAP
             )
+
+            # Generate embeddings and build the FAISS index.
+            with st.spinner("Preparing document for search..."):
+                embeddings = generate_embeddings(chunks)
+                index = build_index(embeddings, verbose=False)
+
+            # Save the document data and index in session state.
             st.session_state["chunks"] = chunks
-            st.success(f"{uploaded_file.name} uploaded: {len(chunks)} chunks created.")
+            st.session_state["index"] = index
+            st.session_state["file_key"] = file_key
 
-if "chunks" in st.session_state:
-    st.caption(f"Current document: {uploaded_file.name} ({len(st.session_state['chunks'])} chunks)")
-
-
-
+            st.success(
+                f"{uploaded_file.name} uploaded: "
+                f"{len(chunks)} chunks created."
+            )
 
 # ---------- 2. Question ----------
 
@@ -64,8 +111,27 @@ if "chunks" in st.session_state:
         if question.strip() == "":
             st.warning("Please enter a valid question.")
         else:    
+            # Retrieve the saved document chunks and FAISS index.
             chunks = st.session_state["chunks"]
-            results = mock_search(question, chunks)
+            index = st.session_state["index"]
+
+            # Convert the user's question into an embedding.
+            query_embedding = embed_query(question)
+
+            # Search the actual FAISS database.
+            results = search_index(
+                index,
+                query_embedding,
+                chunks,
+                k=3,
+                threshold=0.4,
+                debug=True
+            )
+
+            # Stop processing if no relevant results were found.
+            if not results:
+                st.warning("Information not available in the uploaded document.")
+                st.stop()
             st.subheader("Relevant passages")    
             for result in results:
                 with st.expander(f"{result['source']} - chunk {result['chunk_id']}(score: {result['score']:.2f})"):

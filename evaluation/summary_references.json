@@ -1,0 +1,35 @@
+[
+  {
+    "id": "paid_leave",
+    "passage": "Full-time employees receive 25 days of paid leave per year, in addition to the public holidays of the country where they work. Part-time employees receive a proportional number of days. Leave requests must be submitted in the HR portal at least two weeks in advance for absences longer than three days. Shorter absences can be requested with 48 hours' notice. Up to five unused leave days can be carried over to the next year, but they must be used before the end of March.",
+    "reference": "Full-time employees get 25 days of paid leave per year plus public holidays. Long absences must be requested two weeks in advance, and up to five unused days can be carried over until March."
+  },
+
+{
+  "id": "working_hours",
+  "passage": "The standard working week is 37.5 hours, usually spread over five days. We do not require fixed start and end times. Instead, every employee must be available during our core hours, from 10:00 to 15:00 local time, Monday to Thursday. On Fridays there are no core hours, and meetings should be avoided whenever possible. Brightleaf follows a hybrid model. Employees are expected to work from the office at least two days per week. Each team chooses its own office days so that colleagues can meet in person. Fully remote arrangements are possible for employees who live more than 60 kilometres from an office, subject to approval by their manager and the People team. Parents and caregivers can request a flexible schedule, for example starting earlier and finishing before school pick-up time. Requests are discussed with the manager and reviewed every six months.",
+  "reference": "Employees work 37.5 hours per week and must be available during core hours from 10:00 to 15:00, Monday to Thursday. Brightleaf uses a hybrid model with at least two office days per week, and parents can request a flexible schedule."
+},
+
+{
+  "id": "equipment_it_support",
+  "passage": "Every new employee receives a laptop on their first day. Developers can choose between a 14-inch MacBook Pro and a Linux laptop with 32 GB of RAM. Other roles receive a standard 13-inch laptop. Laptops are replaced every three years.Employees who work from home can claim a one-time home-office budget of 400 euros (or the equivalent in local currency) for a desk, a chair, a monitor or other equipment. Receipts must be submitted within 60 days of purchase.For technical problems, open a ticket in the IT help desk or write in the #it-support channel. The IT team answers within four working hours. For urgent issues, such as a lost or stolen laptop, call the IT emergency line immediately so that the device can be locked remotely.",
+  "reference": "New employees receive a laptop on their first day, replaced every three years, and developers can choose their model. Remote employees can claim a one-time home-office budget, and technical problems are handled through IT tickets or an emergency line for urgent issues."
+},
+ {
+    "id": "information_security",
+    "passage": "Our customers trust us with their financial data, so security is everyone's responsibility. All laptops must use full-disk encryption and lock automatically after five minutes of inactivity. Two-factor authentication is mandatory for all company accounts, including email, the code repository and the HR portal. Passwords must be at least 14 characters long and must never be shared, written on paper or stored in plain text files. Customer data must never be copied to personal devices or personal cloud storage. When testing new features, developers must use anonymised data sets provided by the data team. Real customer data may only be accessed in the production environment, by authorised staff, for a specific support request. If you receive a suspicious email, do not click any links. Forward it to security@brightleaf.example and delete it. Any security incident, even a minor one, must be reported within 24 hours.",
+    "reference": "All laptops must be encrypted and two-factor authentication is mandatory for company accounts. Customer data must never be copied to personal devices, and security incidents must be reported within 24 hours."
+  },
+   {
+    "id": "expenses",
+    "passage": "Business expenses are reimbursed when they are necessary for work and approved in advance by the manager. Typical examples are travel to a client, conference tickets and team meals. Expenses must be submitted in the expense tool within 30 days, with a clear photo of the receipt. Reimbursements are paid with the next monthly salary. For business travel, employees should book economy class for flights under six hours and second class for train journeys. Hotel costs are covered up to 150 euros per night in most cities, and up to 220 euros per night in Paris, London, New York and Tel Aviv. The daily meal allowance during travel is 45 euros.",
+    "reference": "Business expenses are reimbursed if approved in advance and submitted within 30 days with a receipt. Travel follows limits for flights, trains and hotels, with a daily meal allowance of 45 euros."
+  },
+  {
+    "id": "training",
+    "passage": "Each employee has an annual training budget of 1,200 euros. It can be used for online courses, books, certifications or conferences related to their role. Requests are approved by the manager and should include a short explanation of how the training will help in daily work. Every six months, employees have a career conversation with their manager. This is separate from performance reviews and focuses on goals, interests and the skills the employee wants to develop. Internal mobility is encouraged: open positions are always published internally one week before they are published externally. New employees are paired with a \"buddy\" from another team during their first three months. The buddy helps with practical questions and introduces the new colleague to people across the company. Interns receive the same onboarding as permanent employees, a dedicated mentor, and a final presentation at the end of their internship where they show what they built to the whole company.",
+    "reference": "Each employee has an annual training budget of 1,200 euros and a career conversation with their manager every six months. New employees are paired with a buddy, and interns get a mentor and a final presentation."
+  }
+
+]

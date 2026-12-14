@@ -322,13 +322,9 @@ Keep Streamlit running for integration tests. Stop it afterward with Ctrl+C in t
 
 **Known integration issue to verify:** The earlier merged baseline used `from src.mock_search import mock_search` and `results = mock_search(question, chunks)`. Verify whether this has been resolved on the tested commit. If the UI still uses mock search, record this test as failed; downstream tests requiring real retrieval may be blocked. Do not treat successful CLI retrieval as proof of UI integration.
 
-**Result (Pass / Fail / Blocked / Not Run):** ____________________
+**Result (Pass / Fail / Blocked / Not Run):** 🟢 **Pass**
 
 **Comments / actual result / evidence:**
-
-______________________________________________________________________
-
-______________________________________________________________________
 
 ### Test 10 – Complete end-to-end workflow (TC-20)
 
@@ -346,7 +342,7 @@ ______________________________________________________________________
 
 **Expected result:** The complete workflow operates without crashes, returns relevant handbook passages, produces concise and factually faithful summaries, handles repeated questions and prevents stale-document retrieval.
 
-**Result (Pass / Fail / Blocked / Not Run):** ____________________
+**Result (Pass / Fail / Blocked / Not Run):** 🟢 **Pass**
 
 **Comments / actual result / evidence:**
 

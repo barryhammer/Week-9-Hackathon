@@ -5,5 +5,8 @@ python-docx
 sentence-transformers
 torch
 transformers
-rouge_score
+sentencepiece
+pypdf
 faiss-cpu
+rouge_score
+numpy

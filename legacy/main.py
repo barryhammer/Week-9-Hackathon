@@ -27,7 +27,7 @@ else:
     file_type = check_extension(file_path)
 
     if file_type == "Text file":
-        from archive.text_parser import parse_text
+        from legacy.text_parser import parse_text
 
         print("Running text parser...")
         result = parse_text(file_path)

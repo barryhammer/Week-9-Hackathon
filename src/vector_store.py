@@ -147,12 +147,6 @@ if __name__ == "__main__":
 
 if __name__ == "__main__":
 
-    print("Starting vector_store.py...", flush=True)
-
-    from src.embeddings import generate_embeddings, embed_query
-
-    print("Embedding module imported successfully.")
-
     # Locate the actual employee handbook.
     file_path = Path("data/samples/sample_handbook.txt")
 

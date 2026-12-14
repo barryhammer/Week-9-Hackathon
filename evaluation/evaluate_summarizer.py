@@ -48,8 +48,6 @@ def print_report(results, label):
     for metric in ("rouge1", "rouge2", "rougeL", "time"):
         avg_score = sum(r[metric] for r in results) / len(results)
         print(f"Average {metric}: {avg_score:.4f}")
-    # puis l'afficher avec print
-    # TODO 6 : afficher la moyenne de chaque score et le temps moyen
 
 
 if __name__ == "__main__":

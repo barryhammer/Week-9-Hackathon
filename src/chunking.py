@@ -35,7 +35,7 @@ def clean_text(text):
     text = normalize_whitespace(text)
     return text
 
-def chunk_text(text, source, chunk_size=300, overlap=50):
+def chunk_text(text, source, chunk_size=150, overlap=30):   # Reduced size because the MiniLM model may otherwise truncate longer chunks 
     """Split text into overlapping chunks of words.
 
     Returns a list of dicts: {"doc_id", "chunk_id", "text", "source"}.

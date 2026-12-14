@@ -27,14 +27,14 @@ else:
     file_type = check_extension(file_path)
 
     if file_type == "Text file":
-        from text_parser import parse_text
+        from archive.text_parser import parse_text
 
         print("Running text parser...")
         result = parse_text(file_path)
         print(result)
 
     elif file_type == "Word document":
-        from word_parser import parse_word
+        from legacy.word_parser import parse_word
 
         print("Running Word parser...")
         result = parse_word(file_path)

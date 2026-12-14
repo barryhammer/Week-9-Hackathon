@@ -44,7 +44,7 @@ git rev-parse --short HEAD
 
 **Expected result:** Local main is up to date with GitHub. Record the tested commit in section 1.
 
-**Result (Pass / Fail / Blocked / Not Run):** $\color{green}{\text{**Pass:**}}$
+**Result (Pass / Fail / Blocked / Not Run):** 🟢 **Pass**
 
 **Comments / actual result / evidence:**
 
@@ -64,7 +64,7 @@ Alternatives: `.\.venv\Scripts\Activate.ps1` or `.\venv\Scripts\Activate.ps1`.
 
 **Expected result:** The active virtual environment name appears in the terminal prompt.
 
-**Result (Pass / Fail / Blocked / Not Run):** $\color{green}{\text{**Pass:**}}$
+**Result (Pass / Fail / Blocked / Not Run):** 🟢 **Pass**
 
 **Comments / actual result / evidence:**
 

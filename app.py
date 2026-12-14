@@ -126,7 +126,7 @@ if "chunks" in st.session_state:
                 query_embedding,
                 chunks,
                 k=3,
-                threshold=0.25, # Changed from 0.4, as some results were not being properly identified as relevant to the search.
+                threshold=0.4, 
                 debug=True
             )
 

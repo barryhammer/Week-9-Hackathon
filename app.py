@@ -7,6 +7,8 @@ from src.summarizer import load_model, summarize, select_passages
 from src.embeddings import generate_embeddings, embed_query
 from src.vector_store import build_index, search_index
 from src.answer import find_best_sentence
+from pathlib import Path
+
 
 CHUNK_SIZE = 150
 CHUNK_OVERLAP = 30
@@ -93,21 +95,6 @@ else:
 
 if "chunks" in st.session_state:
     st.caption(f"Current document: {uploaded_file.name} ({len(st.session_state['chunks'])} chunks)")
-
-            # Generate embeddings and build the FAISS index.
-            with st.spinner("Preparing document for search..."):
-                embeddings = generate_embeddings(chunks)
-                index = build_index(embeddings, verbose=False)
-
-            # Save the document data and index in session state.
-            st.session_state["chunks"] = chunks
-            st.session_state["index"] = index
-            st.session_state["file_key"] = file_key
-
-            st.success(
-                f"{uploaded_file.name} uploaded: "
-                f"{len(chunks)} chunks created."
-            )
 
 # ---------- 2. Question ----------
 

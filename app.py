@@ -151,7 +151,9 @@ if "chunks" in st.session_state:
             
             with st.spinner("Generating summary..."):
                 start = time.perf_counter()
-                # num_beams=1: same ROUGE scores as 4 but 1.6x faster on CPU (see evaluation/)
+                # Single-beam generation was approximately 2.29 times
+                # as fast and achieved slightly higher ROUGE scores
+                # on our reference dataset (see evaluation/).
                 summary = summarize(concatenated_text, tokenizer, model, num_beams=1)
                 duration = time.perf_counter() - start
             

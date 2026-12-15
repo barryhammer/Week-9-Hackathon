@@ -8,6 +8,7 @@ from src.embeddings import generate_embeddings, embed_query
 from src.vector_store import build_index, search_index
 from src.answer import find_best_sentence
 from pathlib import Path
+from src.extraction import extract_text, EXTRACTORS
 
 
 CHUNK_SIZE = 150
@@ -32,23 +33,20 @@ st.title("Document Search App")
 uploaded_file = st.file_uploader(
     "Upload your document",
     type=None,
-    help="Only text (.txt) files are currently supported."
+    help="Supported file types: .txt, .docx, .pdf"
 )
 
 # Validate the uploaded file type.
 if uploaded_file is not None:
-    if Path(uploaded_file.name).suffix.lower() != ".txt":
+    if Path(uploaded_file.name).suffix.lower() not in EXTRACTORS:
         st.error(
             "The file type you used is not currently supported. "
-            "Please only upload text (.txt) files."
+            "Please upload a .txt, .docx or .pdf file."
         )
         uploaded_file = None
-    else:
-        st.warning("PDF and DOCX support is coming soon.")
     
-# Settings for document chunking.
-CHUNK_SIZE = 150
-CHUNK_OVERLAP = 30
+    
+
 
 # ---------- Process uploaded document ----------
 
@@ -69,7 +67,11 @@ else:
         saved_path = save_uploaded_file(uploaded_file)
 
         # Read and clean the document.
-        text = clean_text(saved_path.read_text(encoding="utf-8"))
+        try:
+            text = clean_text(extract_text(saved_path))
+        except Exception as error:
+            st.error(f"Could not read this file: {error}")
+            st.stop()
 
         if not text:
             st.error("This document is empty.")

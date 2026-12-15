@@ -1,7 +1,7 @@
 # Required packages for the Week 9 Hackathon
 
 streamlit
-python-docx
+python-docx>=1.2.0
 sentence-transformers
 torch
 transformers

@@ -71,6 +71,26 @@ if __name__ == "__main__":
     chunks = chunk_text(cleaned, source=sample)
 
     print(f"{len(cleaned.split())} words -> {len(chunks)} chunks")
-    for chunk in chunks:
-        print(f"\n--- chunk {chunk['chunk_id']} ({len(chunk['text'].split())} words) ---")
-        print(chunk["text"][:150], "...")
+    for i, chunk in enumerate(chunks):
+        # Calculate the number of words and characters.
+        word_count = len(chunk["text"].split())
+        char_count = len(chunk["text"])
+    
+        # Display the chunk information and full text.
+        print(f"\n--- Chunk {chunk['chunk_id']} ---")
+        print(f"Word count: {word_count}")
+        print(f"Character count: {char_count}")
+        print(chunk["text"])
+    
+        # Verify the overlap with the previous chunk.
+        if i > 0:
+            previous_words = chunks[i - 1]["text"].split()
+            current_words = chunk["text"].split()
+    
+            expected_overlap = previous_words[-30:]
+            actual_overlap = current_words[:30]
+    
+            if expected_overlap == actual_overlap:
+                print("Overlap test: PASS")
+            else:
+                print("Overlap test: FAIL")

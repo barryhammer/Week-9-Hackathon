@@ -27,7 +27,29 @@ def clear_document():
 st.title("Document Search App")
 
 # ---------- 1. Upload ----------
-uploaded_file = st.file_uploader("Upload your document", type=["txt"])
+uploaded_file = st.file_uploader(
+    "Upload your document",
+    type=None,
+    help="Only text (.txt) files are currently supported."
+)
+
+# Validate the uploaded file type.
+if uploaded_file is not None:
+    if Path(uploaded_file.name).suffix.lower() != ".txt":
+        st.error(
+            "The file type you used is not currently supported. "
+            "Please only upload text (.txt) files."
+        )
+        uploaded_file = None
+    else:
+        st.warning("PDF and DOCX support is coming soon.")
+    
+# Settings for document chunking.
+CHUNK_SIZE = 150
+CHUNK_OVERLAP = 30
+
+# ---------- Process uploaded document ----------
+
 if uploaded_file is None:
     clear_document()
 else:
@@ -35,22 +57,28 @@ else:
     # name + size: detects a new file, even if it has the same name
     file_key = f"{uploaded_file.name}-{uploaded_file.size}"
 
+    # Only process the document if it is new or changed.
     if st.session_state.get("file_key") != file_key:
         # new or changed file: clear old data first
         clear_document()
         st.session_state["file_key"] = file_key
 
+        # Save the uploaded document.
         saved_path = save_uploaded_file(uploaded_file)
+
+        # Read and clean the document.
         text = clean_text(saved_path.read_text(encoding="utf-8"))
 
         if not text:
             st.error("This document is empty.")
+
         else:
+            # Split the document into chunks.
             chunks = chunk_text(
                 text,
                 source=uploaded_file.name,
                 chunk_size=CHUNK_SIZE,
-                overlap=CHUNK_OVERLAP,
+                overlap=CHUNK_OVERLAP
             )
 
             # Embeddings + FAISS index are built once per document
@@ -66,20 +94,35 @@ else:
 if "chunks" in st.session_state:
     st.caption(f"Current document: {uploaded_file.name} ({len(st.session_state['chunks'])} chunks)")
 
+            # Generate embeddings and build the FAISS index.
+            with st.spinner("Preparing document for search..."):
+                embeddings = generate_embeddings(chunks)
+                index = build_index(embeddings, verbose=False)
 
+            # Save the document data and index in session state.
+            st.session_state["chunks"] = chunks
+            st.session_state["index"] = index
+            st.session_state["file_key"] = file_key
 
+            st.success(
+                f"{uploaded_file.name} uploaded: "
+                f"{len(chunks)} chunks created."
+            )
 
 # ---------- 2. Question ----------
 
 if "chunks" in st.session_state:
 
-    question = st.text_input("Ask a question about your document")
-    search_clicked = st.button("Search")
+    # Allow searches using either Enter or the Search button.
+    with st.form(key="search_form", border=False):
+        question = st.text_input("Ask a question about your document")
+        search_clicked = st.form_submit_button("Search")
 
     if search_clicked:
         if not question.strip():
             st.warning("Please enter a valid question.")
         else:    
+            # Retrieve the saved document chunks and FAISS index.
             chunks = st.session_state["chunks"]
            
             # Semantic search with FAISS (threshold=0: always keep the top results)

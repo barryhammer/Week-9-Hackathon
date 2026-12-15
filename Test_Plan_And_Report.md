@@ -262,6 +262,21 @@ python -m evaluation.evaluate_summarizer
 | Average generation time (seconds) | 2.3048 | 5.2882 |
 
 **Performance observations / quality trade-offs:**
+Single-beam generation achieved slightly higher
+ROUGE-1, ROUGE-2 and ROUGE-L scores than four-beam
+generation on the reference dataset.
+
+Average generation time decreased from 5.2882
+seconds to 2.3048 seconds, representing a reduction
+of approximately 56.4%.
+
+Based on these results, single-beam generation
+was selected for the final Streamlit application.
+
+The results demonstrate a favorable balance between
+summarization quality and CPU performance for the
+tested dataset. Results may vary with other documents
+and hardware configurations.
 
 ### Test 8 – Streamlit application (TC-16 through TC-18)
 
@@ -388,16 +403,34 @@ Use this 20-item summary to consolidate the detailed results above. A group pass
 
 ### Known defects and limitations
 
-| Reference | Description | Verified status | Comments / disposition |
-| --- | --- | --- | --- |
-| VS-12 | Broad-question retrieval may return information unavailable. |  |  |
-| TC-19 | Streamlit may still use mock search instead of FAISS. |  |  |
-| UI-05 / UI-06 | Only .txt uploads supported (expected limitation). |  |  |
-|  |  |  |  |
+| Reference | Description | Status | Disposition |
+|---|---|---|---|
+| VS-12 | Broad or ambiguous questions may not return a meaningful answer. | Known issue | Accepted limitation |
+| TC-19 | Earlier application version used mock search. | Resolved in source code | Actual FAISS retrieval is implemented; verify through regression testing |
+| UI-05 / UI-06 | Earlier version did not support Word or PDF documents. | Fix available in PR #12 | Verify after merging |
+| LIM-01 | Scanned PDFs without embedded text cannot be processed. | Known limitation | OCR support planned for a future version |
+| LIM-02 | Generated summaries may contain inaccuracies. | Known limitation | Original source passages are displayed for verification |
+| LIM-03 | Legacy Word (.doc) files are unsupported. | Known limitation | Convert documents to .docx |
 
 ### Final assessment and sign-off
+**Overall outcome:** Accepted with limitations.
 
-**Overall outcome (Pass / Fail / Accepted with limitations / Blocked):** ____________________
+The application successfully demonstrates an integrated
+document search and summarization pipeline using
+lightweight machine learning models and CPU-friendly
+technologies.
+
+The majority of functional, component and integration
+tests passed.
+
+Known limitations involving broad questions,
+summarization accuracy and document format support
+have been documented and are considered acceptable
+for the scope of this educational prototype.
+
+**Recommendation:** Accept the application for
+demonstration as a working prototype. Additional
+improvements are recommended before production use.
 
 **Outstanding issues and recommendations:**
 

@@ -68,7 +68,11 @@ def extract_text(path):
 
 
 if __name__ == "__main__":
-    for name in ("sample_handbook.txt", "sample_handbook.docx", "sample_handbook.pdf"):
+    for name in (
+        "sample_handbook.txt",
+        "Brightleaf_Employee_Handbook.docx",
+        "Brightleaf_Employee_Handbook.pdf"
+    ):
         text = extract_text(f"data/samples/{name}")
         print(f"{name}: {len(text.split())} words")
         print(text[:200], "\n")
